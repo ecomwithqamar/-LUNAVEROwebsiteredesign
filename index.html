@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lunavero — Modern Women's Outerwear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',sans-serif;color:#1a1a1a;background:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit;transition:color .2s}
+img{display:block;max-width:100%;object-fit:cover}
+button{cursor:pointer;font-family:'Inter',sans-serif;border:none;background:none}
+input,textarea,select{font-family:'Inter',sans-serif}
+ul{list-style:none}
+
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════ */
+:root{
+  --sand:#f8f5f0;
+  --sand2:#f0ebe3;
+  --sand3:#e5ddd1;
+  --camel:#b8965a;
+  --camel-dk:#9a7a42;
+  --ink:#1a1a1a;
+  --ink2:#4a4745;
+  --ink3:#8a8580;
+  --border:#e2ddd6;
+  --white:#fff;
+  --green:#2d6a4f;
+  --red:#c0392b;
+  --r:2px;
+  --shadow:0 4px 24px rgba(0,0,0,.08);
+  --shadow-lg:0 12px 48px rgba(0,0,0,.12);
+}
+
+/* ═══════════════════════════════════════════
+   PAGE ROUTER
+═══════════════════════════════════════════ */
+.page{display:none}
+.page.active{display:block}
+
+/* ═══════════════════════════════════════════
+   ANNOUNCE BAR
+═══════════════════════════════════════════ */
+.ann{
+  background:var(--ink);color:#e8ddd0;
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  text-align:center;padding:10px 20px;
+  display:flex;align-items:center;justify-content:center;gap:0;
+  overflow:hidden;position:relative;
+}
+.ann-track{display:flex;gap:48px;animation:marquee 28s linear infinite;white-space:nowrap}
+.ann-sep{color:var(--camel);margin:0 4px}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ═══════════════════════════════════════════
+   HEADER
+═══════════════════════════════════════════ */
+.site-header{
+  background:#fff;border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:500;
+}
+.header-wrap{
+  display:grid;grid-template-columns:1fr auto 1fr;
+  align-items:center;padding:0 52px;height:68px;max-width:1440px;margin:0 auto;
+}
+.nav-main{display:flex;gap:0;align-items:center}
+.nav-main a{
+  font-size:11.5px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink2);padding:8px 16px;border-bottom:2px solid transparent;
+  transition:all .2s;display:flex;align-items:center;gap:6px;
+}
+.nav-main a:hover,.nav-main a.active{color:var(--ink);border-bottom-color:var(--ink)}
+.nav-main a svg{width:10px;height:10px;fill:var(--ink3)}
+.logo-wrap{text-align:center}
+.site-logo{
+  font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;
+  letter-spacing:.28em;color:var(--ink);display:block;
+}
+.site-logo span{color:var(--camel)}
+.header-tools{display:flex;align-items:center;justify-content:flex-end;gap:4px}
+.tool-btn{
+  width:40px;height:40px;display:flex;align-items:center;justify-content:center;
+  color:var(--ink2);border-radius:50%;transition:all .2s;position:relative;
+}
+.tool-btn:hover{color:var(--ink);background:var(--sand)}
+.tool-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cart-tool{position:relative}
+.cart-badge{
+  position:absolute;top:4px;right:4px;
+  background:var(--camel);color:#fff;
+  font-size:9px;font-weight:500;width:16px;height:16px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  pointer-events:none;
+}
+.nav-dropdown{position:relative}
+.dropdown-menu{
+  position:absolute;top:100%;left:0;background:#fff;
+  border:1px solid var(--border);box-shadow:var(--shadow);
+  min-width:200px;padding:8px 0;display:none;z-index:999;
+}
+.nav-dropdown:hover .dropdown-menu{display:block}
+.dropdown-menu a{
+  display:block;padding:10px 20px;font-size:12px;letter-spacing:.06em;
+  color:var(--ink2);border-bottom:none;transition:background .15s;
+}
+.dropdown-menu a:hover{background:var(--sand);color:var(--ink)}
+
+/* ═══════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 32px;font-size:12px;font-weight:400;letter-spacing:.12em;
+  text-transform:uppercase;border-radius:var(--r);transition:all .22s;cursor:pointer;
+}
+.btn-dark{background:var(--ink);color:#fff;border:1px solid var(--ink)}
+.btn-dark:hover{background:#2d2d2d}
+.btn-camel{background:var(--camel);color:#fff;border:1px solid var(--camel)}
+.btn-camel:hover{background:var(--camel-dk)}
+.btn-outline{background:transparent;color:var(--ink);border:1px solid var(--ink2)}
+.btn-outline:hover{border-color:var(--ink);background:var(--sand)}
+.btn-white{background:#fff;color:var(--ink);border:1px solid #fff}
+.btn-white:hover{background:var(--sand2)}
+.btn-full{width:100%}
+.btn-lg{padding:17px 40px;font-size:13px}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ═══════════════════════════════════════════
+   SECTION HELPERS
+═══════════════════════════════════════════ */
+.container{max-width:1280px;margin:0 auto;padding:0 52px}
+.section{padding:80px 0}
+.section-sm{padding:56px 0}
+.sec-eye{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--camel);
+  margin-bottom:14px;
+}
+.sec-eye::before,.sec-eye::after{content:'';width:28px;height:1px;background:var(--camel)}
+.sec-h2{
+  font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:500;
+  color:var(--ink);line-height:1.15;margin-bottom:12px;
+}
+.sec-h2 em{font-style:italic;color:var(--camel)}
+.sec-p{font-size:14px;line-height:1.85;color:var(--ink2);font-weight:300;max-width:520px}
+.text-center{text-align:center}
+.text-center .sec-p{margin:0 auto}
+.divider{height:1px;background:var(--border);margin:0}
+.tag{
+  display:inline-block;padding:4px 12px;font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;border-radius:2px;
+}
+.tag-sale{background:#fff3e0;color:#c05800}
+.tag-new{background:#e8f5e9;color:#2d6a4f}
+.tag-limited{background:#fce4ec;color:#c62828}
+
+/* ═══════════════════════════════════════════
+   SEARCH OVERLAY
+═══════════════════════════════════════════ */
+.search-overlay{
+  position:fixed;inset:0;background:rgba(255,255,255,.98);
+  z-index:800;display:none;align-items:flex-start;justify-content:center;
+  padding-top:120px;
+}
+.search-overlay.open{display:flex}
+.search-box{width:100%;max-width:640px;position:relative}
+.search-input{
+  width:100%;padding:20px 60px 20px 24px;
+  font-size:18px;font-family:'Cormorant Garamond',serif;
+  border:none;border-bottom:2px solid var(--ink);
+  outline:none;background:transparent;color:var(--ink);
+}
+.search-input::placeholder{color:var(--ink3)}
+.search-close{
+  position:absolute;top:50%;right:16px;transform:translateY(-50%);
+  font-size:24px;color:var(--ink3);cursor:pointer;
+}
+.search-results{margin-top:32px;padding:0 24px}
+.search-results h4{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);margin-bottom:16px}
+.search-item{
+  display:flex;align-items:center;gap:16px;padding:14px 0;
+  border-bottom:1px solid var(--border);cursor:pointer;
+}
+.search-item img{width:56px;height:56px;object-fit:cover;border:1px solid var(--border)}
+.search-item-name{font-size:14px;color:var(--ink)}
+.search-item-price{font-size:13px;color:var(--camel);margin-top:3px}
+
+/* ═══════════════════════════════════════════
+   CART DRAWER
+═══════════════════════════════════════════ */
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:600;display:none;opacity:0;transition:opacity .3s}
+.drawer-overlay.open{display:block;opacity:1}
+.cart-drawer{
+  position:fixed;top:0;right:0;bottom:0;width:420px;
+  background:#fff;z-index:700;transform:translateX(100%);
+  transition:transform .35s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;
+  box-shadow:-8px 0 40px rgba(0,0,0,.12);
+}
+.cart-drawer.open{transform:translateX(0)}
+.drawer-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:24px 28px;border-bottom:1px solid var(--border);
+}
+.drawer-head h3{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500}
+.drawer-close{font-size:22px;color:var(--ink3);cursor:pointer;padding:4px;line-height:1}
+.drawer-close:hover{color:var(--ink)}
+.drawer-body{flex:1;overflow-y:auto;padding:24px 28px}
+.cart-empty{text-align:center;padding:60px 0}
+.cart-empty svg{width:48px;height:48px;stroke:var(--ink3);fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 16px}
+.cart-empty p{font-size:14px;color:var(--ink3);margin-bottom:24px}
+.cart-item{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--border)}
+.cart-item img{width:88px;height:104px;object-fit:cover;border:1px solid var(--border);flex-shrink:0}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-name{font-size:14px;font-weight:400;color:var(--ink);line-height:1.4;margin-bottom:4px}
+.cart-item-meta{font-size:12px;color:var(--ink3);margin-bottom:10px;letter-spacing:.04em}
+.cart-item-row{display:flex;align-items:center;justify-content:space-between}
+.cart-qty{display:flex;align-items:center;gap:0;border:1px solid var(--border)}
+.cart-qty button{width:30px;height:30px;font-size:16px;color:var(--ink2);transition:background .15s}
+.cart-qty button:hover{background:var(--sand)}
+.cart-qty span{width:34px;text-align:center;font-size:13px}
+.cart-item-price{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:500}
+.cart-item-remove{font-size:11px;color:var(--ink3);cursor:pointer;margin-top:6px;letter-spacing:.04em}
+.cart-item-remove:hover{color:var(--red)}
+.drawer-foot{padding:24px 28px;border-top:1px solid var(--border)}
+.cart-subtotal{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.cart-subtotal span{font-size:13px;color:var(--ink2)}
+.cart-subtotal strong{font-family:'Cormorant Garamond',serif;font-size:22px}
+.cart-shipping-note{font-size:11.5px;color:var(--green);margin-bottom:20px;display:flex;align-items:center;gap:6px}
+.cart-shipping-note svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2}
+
+/* ═══════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════ */
+.toast{
+  position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--ink);color:#fff;padding:13px 24px;
+  font-size:13px;letter-spacing:.04em;border-radius:var(--r);
+  z-index:900;transition:transform .3s cubic-bezier(.4,0,.2,1);
+  display:flex;align-items:center;gap:10px;pointer-events:none;
+  box-shadow:var(--shadow-lg);
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast svg{width:16px;height:16px;stroke:var(--camel);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+/* ═══════════════════════════════════════════
+   ██ HOME PAGE
+═══════════════════════════════════════════ */
+
+/* Hero */
+.hero{position:relative;height:92vh;min-height:640px;max-height:860px;overflow:hidden}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.hero-gradient{position:absolute;inset:0;background:linear-gradient(105deg,rgba(26,26,26,.62) 0%,rgba(26,26,26,.18) 55%,transparent 100%)}
+.hero-content{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 0 80px 80px;max-width:680px;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.12);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.2);
+  padding:7px 16px;margin-bottom:22px;border-radius:2px;
+}
+.hero-badge span{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#e8ddd0}
+.hero-badge-dot{width:6px;height:6px;background:var(--camel);border-radius:50%}
+.hero-h1{
+  font-family:'Cormorant Garamond',serif;font-size:72px;font-weight:400;
+  line-height:1.0;color:#fff;margin-bottom:20px;
+}
+.hero-h1 em{font-style:italic;color:#d4b07a}
+.hero-sub{font-size:15px;line-height:1.8;color:rgba(255,255,255,.78);font-weight:300;margin-bottom:36px;max-width:440px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.hero-scroll{
+  position:absolute;bottom:36px;right:52px;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.hero-scroll span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5);writing-mode:vertical-rl}
+.hero-scroll-line{width:1px;height:48px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
+.hero-scroll-line::after{content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;background:rgba(255,255,255,.7);animation:scrollline 2s infinite}
+@keyframes scrollline{0%{top:-100%}100%{top:100%}}
+.hero-stats{
+  position:absolute;bottom:80px;right:52px;
+  background:rgba(255,255,255,.1);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.15);padding:20px 24px;
+  display:flex;flex-direction:column;gap:16px;
+}
+.hero-stat-val{font-family:'Cormorant Garamond',serif;font-size:26px;color:#fff;line-height:1}
+.hero-stat-lbl{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:3px}
+
+/* Trust bar */
+.trust-bar{display:grid;grid-template-columns:repeat(4,1fr);background:var(--sand);border-bottom:1px solid var(--border)}
+.trust-item{display:flex;align-items:center;gap:14px;padding:20px 32px;border-right:1px solid var(--border)}
+.trust-item:last-child{border-right:none}
+.trust-ico{width:38px;height:38px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.trust-ico svg{width:17px;height:17px;stroke:var(--camel);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.trust-t{font-size:12.5px;font-weight:500;color:var(--ink);letter-spacing:.02em}
+.trust-s{font-size:11.5px;color:var(--ink3);margin-top:2px}
+
+/* Collection grid */
+.collection-intro{padding:72px 0 48px;text-align:center}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border)}
+.product-card{background:#fff;overflow:hidden;cursor:pointer;position:relative}
+.product-card-img{position:relative;height:460px;overflow:hidden}
+.product-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.product-card:hover .product-card-img img{transform:scale(1.04)}
+.product-card-img-alt{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.product-card-img-alt img{width:100%;height:100%;object-fit:cover}
+.product-card:hover .product-card-img-alt{opacity:1}
+.product-card-tags{position:absolute;top:16px;left:16px;display:flex;flex-direction:column;gap:6px}
+.product-card-wishlist{
+  position:absolute;top:16px;right:16px;
+  width:34px;height:34px;background:rgba(255,255,255,.88);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .2s;cursor:pointer;
+}
+.product-card:hover .product-card-wishlist{opacity:1}
+.product-card-wishlist svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.product-card-wishlist.active svg{fill:var(--camel);stroke:var(--camel)}
+.product-card-atc{
+  position:absolute;bottom:0;left:0;right:0;
+  background:var(--ink);color:#fff;padding:13px;
+  font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+  text-align:center;transform:translateY(100%);transition:transform .3s;
+}
+.product-card:hover .product-card-atc{transform:translateY(0)}
+.product-card-body{padding:20px 20px 24px}
+.product-card-brand{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:5px}
+.product-card-name{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:500;color:var(--ink);margin-bottom:10px;line-height:1.3}
+.product-card-prices{display:flex;align-items:baseline;gap:10px}
+.price-sale{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--ink)}
+.price-original{font-size:14px;color:var(--ink3);text-decoration:line-through}
+.price-save{font-size:11px;color:var(--camel);font-weight:500}
+.product-card-colors{display:flex;gap:6px;margin-top:10px}
+.color-swatch{width:18px;height:18px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:border-color .15s}
+.color-swatch.active,.color-swatch:hover{border-color:var(--ink)}
+.color-camel{background:#b8965a}
+.color-black{background:#1a1a1a}
+.color-grey{background:#888}
+
+/* Story split */
+.story-split{display:grid;grid-template-columns:1fr 1fr}
+.story-img{height:560px;overflow:hidden;position:relative}
+.story-img img{width:100%;height:100%;object-fit:cover}
+.story-content{background:var(--sand);padding:80px 72px;display:flex;flex-direction:column;justify-content:center}
+.story-list{list-style:none;margin:24px 0 36px}
+.story-list li{display:flex;align-items:flex-start;gap:12px;font-size:14px;line-height:1.7;color:var(--ink2);padding:10px 0;border-bottom:1px solid var(--border)}
+.story-list li::before{content:'';width:5px;height:5px;background:var(--camel);border-radius:50%;margin-top:8px;flex-shrink:0}
+
+/* Details feature */
+.details-sec{background:var(--ink);padding:80px 0}
+.details-sec .container{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:center}
+.details-content{padding-right:72px}
+.details-content .sec-eye{color:#d4b07a}
+.details-content .sec-eye::before,.details-content .sec-eye::after{background:#d4b07a}
+.details-content .sec-h2{color:#f0e8dc}
+.details-content .sec-p{color:#8a8580;max-width:400px}
+.details-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:rgba(255,255,255,.06)}
+.detail-card{background:var(--ink);overflow:hidden;position:relative}
+.detail-card-img{height:240px;overflow:hidden}
+.detail-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.detail-card:hover .detail-card-img img{transform:scale(1.06)}
+.detail-card-label{
+  padding:14px 16px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  color:#c8b99a;border-top:1px solid rgba(255,255,255,.08);
+}
+.details-features{margin:28px 0 36px;display:flex;flex-direction:column;gap:0}
+.detail-feat{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.detail-feat-ico{width:28px;height:28px;background:rgba(184,150,90,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.detail-feat-ico svg{width:13px;height:13px;stroke:var(--camel);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.detail-feat-title{font-size:13.5px;font-weight:500;color:#d4c9bb;margin-bottom:3px}
+.detail-feat-text{font-size:12.5px;color:#666;line-height:1.65;font-weight:300}
+
+/* Reviews strip */
+.reviews-sec{padding:80px 0;background:var(--sand)}
+.reviews-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px}
+.reviews-score{display:flex;align-items:center;gap:20px}
+.reviews-big-score{font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:400;line-height:1;color:var(--ink)}
+.reviews-score-right{}
+.stars-row{display:flex;gap:3px;margin-bottom:6px}
+.star svg{width:16px;height:16px;fill:var(--camel)}
+.star-half svg{width:16px;height:16px;fill:url(#half)}
+.reviews-count{font-size:13px;color:var(--ink3)}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev-card{background:#fff;padding:32px 28px;border:1px solid var(--border);position:relative}
+.rev-quote-mark{position:absolute;top:18px;right:22px;font-family:'Cormorant Garamond',serif;font-size:64px;color:var(--sand2);line-height:1;font-weight:300;user-select:none}
+.rev-stars{display:flex;gap:2px;margin-bottom:14px}
+.rev-stars svg{width:13px;height:13px;fill:var(--camel)}
+.rev-text{font-size:13.5px;line-height:1.82;color:var(--ink2);margin-bottom:20px;font-style:italic;font-weight:300}
+.rev-author{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--border)}
+.rev-av{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--border)}
+.rev-name{font-size:13px;font-weight:500;color:var(--ink)}
+.rev-detail{font-size:11.5px;color:var(--ink3);margin-top:2px}
+.rev-verified{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:var(--green);margin-top:4px}
+.rev-verified svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Press */
+.press-sec{padding:48px 0;background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.press-inner{display:flex;align-items:center;justify-content:center;gap:56px;flex-wrap:wrap}
+.press-label{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3)}
+.press-logo{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--ink3);letter-spacing:.12em;font-weight:300;opacity:.6;transition:opacity .2s}
+.press-logo:hover{opacity:1}
+
+/* Newsletter */
+.newsletter{display:grid;grid-template-columns:1fr 1fr;min-height:380px}
+.nl-img{position:relative;overflow:hidden}
+.nl-img img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.nl-overlay{position:absolute;inset:0;background:rgba(26,26,26,.35)}
+.nl-panel{background:var(--ink);padding:72px 68px;display:flex;flex-direction:column;justify-content:center}
+.nl-eye{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--camel);margin-bottom:14px}
+.nl-h2{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:400;color:#f0e8dc;line-height:1.15;margin-bottom:10px}
+.nl-p{font-size:13px;color:#666;line-height:1.78;margin-bottom:28px;font-weight:300}
+.nl-form{display:flex;gap:0}
+.nl-input{
+  flex:1;padding:14px 18px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-right:none;
+  color:#fff;font-size:13px;outline:none;transition:border-color .2s;
+}
+.nl-input::placeholder{color:#444}
+.nl-input:focus{border-color:var(--camel)}
+.nl-btn{
+  background:var(--camel);color:#fff;padding:14px 22px;
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  border:none;cursor:pointer;transition:background .2s;white-space:nowrap;
+}
+.nl-btn:hover{background:var(--camel-dk)}
+.nl-note{font-size:11px;color:#3d3d3d;margin-top:12px}
+
+/* Sizing */
+.sizing-sec{padding:64px 0;background:#fff}
+.size-table{width:100%;border-collapse:collapse;margin-top:32px}
+.size-table th{
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);
+  padding:12px 16px;border-bottom:2px solid var(--border);text-align:left;background:var(--sand);
+}
+.size-table td{
+  padding:13px 16px;font-size:13.5px;color:var(--ink2);
+  border-bottom:1px solid var(--border);
+}
+.size-table tr:hover td{background:var(--sand)}
+.size-table td:first-child{font-weight:500;color:var(--ink)}
+.size-tip{font-size:12.5px;color:var(--ink3);margin-top:16px;font-style:italic}
+
+/* ═══════════════════════════════════════════
+   ██ PRODUCT PAGE
+═══════════════════════════════════════════ */
+.product-hero{display:grid;grid-template-columns:58% 42%;min-height:calc(100vh - 120px)}
+.gallery-col{display:flex;flex-direction:column;gap:3px;background:var(--sand);padding:32px;position:sticky;top:68px;height:calc(100vh - 68px);overflow:hidden}
+.gallery-main{flex:1;overflow:hidden;position:relative;min-height:0}
+.gallery-main img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:transform .4s ease}
+.gallery-main img:hover{transform:scale(1.02)}
+.gallery-badge-abs{position:absolute;top:16px;left:16px}
+.gallery-thumbs{display:flex;gap:8px;flex-shrink:0;margin-top:8px}
+.gallery-thumb{
+  width:64px;height:76px;overflow:hidden;cursor:pointer;
+  border:2px solid transparent;transition:border-color .2s;flex-shrink:0;
+}
+.gallery-thumb.active,.gallery-thumb:hover{border-color:var(--ink)}
+.gallery-thumb img{width:100%;height:100%;object-fit:cover}
+.product-info-col{padding:48px 56px 48px 48px;overflow-y:auto}
+.product-brand{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+.product-h1{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:500;line-height:1.08;color:var(--ink);margin-bottom:16px}
+.product-rating{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.product-rating-stars{display:flex;gap:2px}
+.product-rating-stars svg{width:13px;height:13px;fill:var(--camel)}
+.product-rating-text{font-size:13px;color:var(--ink2)}
+.product-rating-ct{font-size:12px;color:var(--ink3)}
+.product-price-row{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.pp-sale{font-family:'Cormorant Garamond',serif;font-size:38px;color:var(--ink)}
+.pp-orig{font-size:18px;color:var(--ink3);text-decoration:line-through}
+.pp-save{background:var(--camel);color:#fff;padding:3px 10px;font-size:11px;letter-spacing:.08em;border-radius:2px}
+.product-section{padding:20px 0;border-bottom:1px solid var(--border)}
+.product-section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.ps-label{font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--ink)}
+.ps-link{font-size:12px;color:var(--camel);cursor:pointer;text-decoration:underline}
+.color-options{display:flex;gap:10px;flex-wrap:wrap}
+.color-option{
+  display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;
+}
+.color-option-swatch{width:30px;height:30px;border-radius:50%;border:3px solid transparent;transition:border-color .2s}
+.color-option.active .color-option-swatch{border-color:var(--ink)}
+.color-option-name{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.size-grid{display:flex;flex-wrap:wrap;gap:8px}
+.size-btn{
+  min-width:44px;height:44px;padding:0 12px;
+  border:1px solid var(--border);font-size:12.5px;color:var(--ink);
+  cursor:pointer;transition:all .15s;background:#fff;letter-spacing:.04em;
+}
+.size-btn:hover{border-color:var(--ink);background:var(--sand)}
+.size-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.size-btn.oos{color:var(--ink3);background:var(--sand2);cursor:not-allowed;position:relative}
+.size-btn.oos::after{content:'';position:absolute;top:50%;left:0;right:0;height:1px;background:var(--ink3);transform:rotate(-12deg)}
+.qty-row{display:flex;align-items:center;gap:14px;margin:20px 0}
+.qty-ctrl{display:flex;align-items:stretch;border:1px solid var(--border)}
+.qty-dec,.qty-inc{width:42px;height:42px;font-size:20px;color:var(--ink2);transition:background .15s;display:flex;align-items:center;justify-content:center}
+.qty-dec:hover,.qty-inc:hover{background:var(--sand)}
+.qty-val{width:50px;height:42px;display:flex;align-items:center;justify-content:center;font-size:14px;border-left:1px solid var(--border);border-right:1px solid var(--border)}
+.stock-note{font-size:12px;color:var(--green);display:flex;align-items:center;gap:6px}
+.stock-note svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.product-actions{display:flex;flex-direction:column;gap:10px;margin:20px 0}
+.product-perks{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border:1px solid var(--border);margin-top:24px}
+.product-perk{padding:14px 12px;text-align:center;border-right:1px solid var(--border)}
+.product-perk:last-child{border-right:none}
+.product-perk svg{width:18px;height:18px;stroke:var(--camel);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 6px;display:block}
+.product-perk p{font-size:11px;color:var(--ink2);line-height:1.5;letter-spacing:.03em}
+.product-accordion{margin-top:24px}
+.accordion-item{border-bottom:1px solid var(--border)}
+.accordion-head{display:flex;justify-content:space-between;align-items:center;padding:16px 0;cursor:pointer}
+.accordion-head h4{font-size:13px;font-weight:500;color:var(--ink);letter-spacing:.04em}
+.accordion-icon{width:18px;height:18px;position:relative;flex-shrink:0}
+.accordion-icon::before,.accordion-icon::after{content:'';position:absolute;background:var(--ink);transition:transform .25s}
+.accordion-icon::before{top:50%;left:0;right:0;height:1px;transform:translateY(-50%)}
+.accordion-icon::after{top:0;bottom:0;left:50%;width:1px;transform:translateX(-50%)}
+.accordion-item.open .accordion-icon::after{transform:translateX(-50%) rotate(90deg)}
+.accordion-body{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.accordion-item.open .accordion-body{max-height:400px}
+.accordion-content{padding:0 0 18px;font-size:13.5px;line-height:1.82;color:var(--ink2);font-weight:300}
+.accordion-content table{width:100%;border-collapse:collapse;margin-top:8px}
+.accordion-content td,.accordion-content th{padding:10px 12px;border:1px solid var(--border);font-size:12.5px;text-align:left}
+.accordion-content th{background:var(--sand);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);font-weight:400}
+
+/* Story panels on product page */
+.product-story{padding:80px 0;background:#fff}
+.story-panels{display:flex;flex-direction:column;gap:0}
+.story-panel{display:grid;align-items:center;border-bottom:1px solid var(--border)}
+.story-panel:nth-child(odd){grid-template-columns:1fr 1fr}
+.story-panel:nth-child(even){grid-template-columns:1fr 1fr}
+.story-panel:nth-child(even) .story-panel-img{order:2}
+.story-panel:nth-child(even) .story-panel-text{order:1}
+.story-panel-img{height:520px;overflow:hidden}
+.story-panel-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.story-panel:hover .story-panel-img img{transform:scale(1.03)}
+.story-panel-text{padding:64px 72px}
+.story-panel-num{font-family:'Cormorant Garamond',serif;font-size:64px;color:var(--sand3);font-weight:300;line-height:1;margin-bottom:16px}
+.story-panel-title{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:500;color:var(--ink);margin-bottom:14px;line-height:1.2}
+.story-panel-text p{font-size:14px;line-height:1.82;color:var(--ink2);font-weight:300;margin-bottom:12px}
+.story-panel-bullets{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.story-panel-bullets span{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink2)}
+.story-panel-bullets span::before{content:'';width:5px;height:5px;background:var(--camel);border-radius:50%;flex-shrink:0}
+
+/* ═══════════════════════════════════════════
+   ██ CONTACT PAGE
+═══════════════════════════════════════════ */
+.contact-hero{background:var(--sand);padding:72px 0 56px;text-align:center}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:0;background:var(--border)}
+.contact-info{background:#fff;padding:64px 56px}
+.contact-methods{display:flex;flex-direction:column;gap:24px;margin-top:36px}
+.contact-method{display:flex;align-items:flex-start;gap:16px;padding:24px;border:1px solid var(--border)}
+.contact-method-ico{width:44px;height:44px;background:var(--sand);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-method-ico svg{width:20px;height:20px;stroke:var(--camel);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.contact-method-title{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.contact-method-detail{font-size:13px;color:var(--ink2);line-height:1.65;font-weight:300}
+.contact-form-panel{background:var(--sand);padding:64px 56px}
+.form-field{margin-bottom:20px}
+.form-label{display:block;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px}
+.form-input,.form-textarea,.form-select{
+  width:100%;padding:13px 16px;
+  border:1px solid var(--border);background:#fff;
+  font-size:14px;color:var(--ink);outline:none;
+  transition:border-color .2s;border-radius:var(--r);
+  font-family:'Inter',sans-serif;
+}
+.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--camel)}
+.form-textarea{resize:vertical;min-height:140px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-success{display:none;background:#e8f5e9;border:1px solid #a5d6a7;padding:16px 20px;border-radius:var(--r);font-size:14px;color:#2d6a4f;margin-top:16px;align-items:center;gap:10px}
+.form-success.show{display:flex}
+.form-success svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;flex-shrink:0}
+
+/* ═══════════════════════════════════════════
+   ██ POLICY PAGES
+═══════════════════════════════════════════ */
+.policy-page{max-width:800px;margin:0 auto;padding:72px 52px}
+.policy-page h1{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:500;color:var(--ink);margin-bottom:8px}
+.policy-page .policy-date{font-size:12.5px;color:var(--ink3);margin-bottom:48px;padding-bottom:24px;border-bottom:1px solid var(--border)}
+.policy-page h2{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:500;color:var(--ink);margin:36px 0 12px}
+.policy-page p{font-size:14px;line-height:1.85;color:var(--ink2);margin-bottom:16px;font-weight:300}
+.policy-page ul{padding-left:0;margin-bottom:16px}
+.policy-page ul li{font-size:14px;line-height:1.85;color:var(--ink2);padding:5px 0;display:flex;align-items:flex-start;gap:10px;font-weight:300}
+.policy-page ul li::before{content:'—';color:var(--camel);flex-shrink:0}
+.policy-page .highlight-box{background:var(--sand);border-left:3px solid var(--camel);padding:20px 24px;margin:24px 0}
+.policy-page .highlight-box p{margin:0;font-size:14px}
+
+/* ═══════════════════════════════════════════
+   ██ CHECKOUT PAGE
+═══════════════════════════════════════════ */
+.checkout-layout{display:grid;grid-template-columns:1fr 420px;min-height:calc(100vh - 120px)}
+.checkout-main{padding:52px 56px;border-right:1px solid var(--border)}
+.checkout-sidebar{background:var(--sand);padding:52px 44px;position:sticky;top:68px;height:calc(100vh - 68px);overflow-y:auto}
+.checkout-logo{font-family:'Cormorant Garamond',serif;font-size:24px;letter-spacing:.22em;margin-bottom:36px}
+.checkout-steps{display:flex;gap:0;margin-bottom:36px}
+.checkout-step{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.checkout-step-num{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500}
+.checkout-step.done .checkout-step-num{background:var(--green);color:#fff}
+.checkout-step.active .checkout-step-num{background:var(--ink);color:#fff}
+.checkout-step.pending .checkout-step-num{background:var(--sand3);color:var(--ink3)}
+.checkout-step.done,.checkout-step.active{color:var(--ink)}
+.checkout-step.pending{color:var(--ink3)}
+.checkout-step-sep{margin:0 8px;color:var(--border);font-size:18px;user-select:none}
+.checkout-section{margin-bottom:32px}
+.checkout-section h3{font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.checkout-item{display:flex;gap:14px;margin-bottom:16px}
+.checkout-item-img{width:72px;height:88px;object-fit:cover;border:1px solid var(--border);position:relative;flex-shrink:0}
+.checkout-item-badge{position:absolute;top:-6px;right:-6px;background:var(--ink);color:#fff;font-size:10px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.checkout-item-info{flex:1}
+.checkout-item-name{font-size:14px;color:var(--ink);line-height:1.4;margin-bottom:3px}
+.checkout-item-meta{font-size:12px;color:var(--ink3)}
+.checkout-item-price{font-family:'Cormorant Garamond',serif;font-size:18px;margin-left:auto;flex-shrink:0}
+.co-divider{height:1px;background:var(--border);margin:20px 0}
+.co-row{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--ink2);margin-bottom:10px}
+.co-row.total{font-size:16px;font-weight:500;color:var(--ink);margin-top:4px}
+.co-row.total .co-val{font-family:'Cormorant Garamond',serif;font-size:24px}
+.co-free{color:var(--green);font-size:13px}
+.co-secure{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink3);margin-top:16px;justify-content:center}
+.co-secure svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2}
+.pay-methods{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.pay-badge{background:#fff;border:1px solid var(--border);padding:5px 12px;font-size:10.5px;letter-spacing:.08em;color:var(--ink2);border-radius:2px}
+.coupon-row{display:flex;gap:0;margin:20px 0}
+.coupon-input{flex:1;padding:11px 14px;border:1px solid var(--border);border-right:none;font-size:13px;outline:none;font-family:'Inter',sans-serif}
+.coupon-input:focus{border-color:var(--camel)}
+.coupon-btn{background:var(--ink);color:#fff;padding:11px 18px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border:1px solid var(--ink);transition:background .2s;white-space:nowrap}
+.coupon-btn:hover{background:#333}
+
+/* ═══════════════════════════════════════════
+   ██ FOOTER
+═══════════════════════════════════════════ */
+.site-footer{background:#fff;border-top:1px solid var(--border)}
+.footer-main{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:48px;padding:56px 52px 40px;max-width:1440px;margin:0 auto}
+.footer-brand .f-logo{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;letter-spacing:.22em;color:var(--ink);margin-bottom:12px}
+.footer-brand .f-tagline{font-size:13px;color:var(--ink3);line-height:1.75;max-width:230px;margin-bottom:24px;font-weight:300}
+.footer-social{display:flex;gap:8px}
+.f-soc{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--ink3);transition:all .2s;border-radius:var(--r)}
+.f-soc:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.f-soc svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.f-col-h{font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);margin-bottom:20px}
+.f-links{display:flex;flex-direction:column;gap:10px}
+.f-links a{font-size:13px;color:var(--ink3);font-weight:300;transition:color .2s}
+.f-links a:hover{color:var(--ink)}
+.footer-bottom{
+  border-top:1px solid var(--border);padding:18px 52px;
+  display:flex;justify-content:space-between;align-items:center;
+  max-width:1440px;margin:0 auto;
+}
+.f-copy{font-size:12px;color:var(--ink3);font-weight:300}
+.f-pay-icons{display:flex;gap:6px;align-items:center}
+.f-pay-icon{
+  background:var(--sand);border:1px solid var(--border);
+  padding:4px 10px;font-size:10px;letter-spacing:.06em;color:var(--ink2);
+  border-radius:2px;
+}
+.f-shopify{font-size:11.5px;color:var(--ink3);display:flex;align-items:center;gap:5px}
+
+/* ═══════════════════════════════════════════
+   MOBILE NAV TOGGLE
+═══════════════════════════════════════════ */
+.menu-toggle{display:none;width:40px;height:40px;align-items:center;justify-content:center;cursor:pointer}
+.menu-toggle svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round}
+
+/* ═══════════════════════════════════════════
+   BACK TO TOP
+═══════════════════════════════════════════ */
+.back-top{
+  position:fixed;bottom:28px;right:28px;
+  width:44px;height:44px;background:var(--ink);color:#fff;
+  border-radius:50%;display:none;align-items:center;justify-content:center;
+  cursor:pointer;z-index:400;box-shadow:var(--shadow);transition:background .2s;
+}
+.back-top.show{display:flex}
+.back-top:hover{background:#333}
+.back-top svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ═══════════════════════════════════════════
+   BREADCRUMB
+═══════════════════════════════════════════ */
+.breadcrumb{padding:14px 52px;font-size:12px;color:var(--ink3);display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);background:#fff;max-width:1440px;margin:0 auto}
+.breadcrumb a{color:var(--ink3);cursor:pointer}
+.breadcrumb a:hover{color:var(--ink)}
+.breadcrumb-sep{color:var(--border)}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     ANNOUNCE BAR
+══════════════════════════════════════════ -->
+<div class="ann">
+  <div class="ann-track" id="annTrack">
+    <span>Free worldwide shipping</span>
+    <span class="ann-sep">◆</span>
+    <span>30-day easy returns</span>
+    <span class="ann-sep">◆</span>
+    <span>Limited winter run</span>
+    <span class="ann-sep">◆</span>
+    <span>Ships in 24 hours</span>
+    <span class="ann-sep">◆</span>
+    <span>Free worldwide shipping</span>
+    <span class="ann-sep">◆</span>
+    <span>30-day easy returns</span>
+    <span class="ann-sep">◆</span>
+    <span>Limited winter run</span>
+    <span class="ann-sep">◆</span>
+    <span>Ships in 24 hours</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════ -->
+<header class="site-header" id="siteHeader">
+  <div class="header-wrap">
+    <nav class="nav-main">
+      <a href="#" onclick="showPage('home');return false;" class="active" id="nav-home">Home</a>
+      <a href="#" onclick="showPage('product');return false;" id="nav-product">The Jacket</a>
+      <div class="nav-dropdown">
+        <a href="#">Policies <svg viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke="#8a8580" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></a>
+        <div class="dropdown-menu">
+          <a href="#" onclick="showPage('shipping');return false;">Shipping Policy</a>
+          <a href="#" onclick="showPage('returns');return false;">Returns Policy</a>
+          <a href="#" onclick="showPage('privacy');return false;">Privacy Policy</a>
+          <a href="#" onclick="showPage('terms');return false;">Terms of Service</a>
+        </div>
+      </div>
+      <a href="#" onclick="showPage('contact');return false;" id="nav-contact">Contact</a>
+    </nav>
+    <a class="logo-wrap" href="#" onclick="showPage('home');return false;"><span class="site-logo">LUNA<span>VERO</span></span></a>
+    <div class="header-tools">
+      <button class="tool-btn" onclick="toggleSearch()" title="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="tool-btn" id="wishlistBtn" title="Wishlist" onclick="toggleWishlist(this)">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+      <button class="tool-btn" title="Account">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+      <button class="tool-btn cart-tool" onclick="openCart()" title="Cart">
+        <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════
+     SEARCH OVERLAY
+══════════════════════════════════════════ -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <input class="search-input" placeholder="Search for products…" id="searchInput" oninput="handleSearch(this.value)">
+    <span class="search-close" onclick="toggleSearch()">✕</span>
+    <div class="search-results">
+      <h4>Products</h4>
+      <div class="search-item" onclick="showPage('product');toggleSearch()">
+        <img src="https://www.lunaveros.shop/cdn/shop/files/hf_20260623_083248_335fd4c3-d9fe-4b73-802d-0058e2417856.jpg?v=1782284273&width=200" alt="Jacket">
+        <div>
+          <div class="search-item-name">Women's Wool Blend Splicing Jacket</div>
+          <div class="search-item-price">$58.99 <span style="text-decoration:line-through;color:var(--ink3)">$98.00</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     CART DRAWER
+══════════════════════════════════════════ -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>Your Cart</h3>
+    <span class="drawer-close" onclick="closeCart()">✕</span>
+  </div>
+  <div class="drawer-body" id="cartBody">
+    <div class="cart-empty" id="cartEmpty">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <p>Your cart is empty</p>
+      <button class="btn btn-dark" onclick="closeCart();showPage('product')">Shop the Jacket</button>
+    </div>
+    <div id="cartItems"></div>
+  </div>
+  <div class="drawer-foot" id="cartFoot" style="display:none">
+    <div class="cart-subtotal">
+      <span>Subtotal</span>
+      <strong id="cartTotal">$0.00</strong>
+    </div>
+    <div class="cart-shipping-note">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      Free worldwide shipping included
+    </div>
+    <button class="btn btn-camel btn-full btn-lg" onclick="closeCart();showPage('checkout')">Checkout</button>
+    <button class="btn btn-outline btn-full" style="margin-top:10px" onclick="closeCart()">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TOAST
+══════════════════════════════════════════ -->
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastMsg">Added to cart</span>
+</div>
+
+<!-- ══════════════════════════════════════════
+     BACK TO TOP
+══════════════════════════════════════════ -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- ══════════════════════════════════════════
+     ██████ HOME PAGE ██████
+══════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="https://www.lunaveros.shop/cdn/shop/files/hf_20260623_085441_ec270f6b-55b2-4122-9d18-8b619b5df4e5.png?v=1782283860&width=1920"
+           onerror="this.src='https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1800&auto=format&fit=crop&q=85'"
+           alt="Lunavero Wool Jacket hero">
+    </div>
+    <div class="hero-gradient"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        <span>Limited Winter Run · Only a Few Left</span>
+      </div>
+      <h1 class="hero-h1">Tailored<br>warmth,<br>worn your <em>way.</em></h1>
+      <p class="hero-sub">A wool-blend jacket with a sculpted suit collar and ribbed splicing sleeves — soft, structured, and made to carry you from Monday meetings to weekend mornings.</p>
+      <div class="hero-btns">
+        <button class="btn btn-camel btn-lg" onclick="showPage('product')">
+          <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Shop now — $58.99
+        </button>
+        <button class="btn btn-white btn-lg" onclick="document.getElementById('home-story').scrollIntoView({behavior:'smooth'})">Our story</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-val">4.9★</div>
+        <div class="hero-stat-lbl">2,140+ reviews</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">40%</div>
+        <div class="hero-stat-lbl">Off regular price</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">24h</div>
+        <div class="hero-stat-lbl">Ships worldwide</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item">
+      <div class="trust-ico"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+      <div><div class="trust-t">Free Worldwide Shipping</div><div class="trust-s">On every order, always</div></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-ico"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></div>
+      <div><div class="trust-t">30-Day Easy Returns</div><div class="trust-s">No questions asked</div></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div><div class="trust-t">Secure Checkout</div><div class="trust-s">SSL encrypted payment</div></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+      <div><div class="trust-t">Ships in 24 Hours</div><div class="trust-s">Tracking sent instantly</div></div>
+    </div>
+  </div>
+
+  <!-- COLLECTION -->
+  <section class="section">
+    <div class="container">
+      <div class="collection-intro">
+        <p class="sec-eye">The Collection</p>
+        <h2 class="sec-h2">One jacket. <em>Every occasion.</em></h2>
+        <p class="sec-p text-center" style="margin:0 auto">The Splicing Jacket in three carefully curated colourways — each as versatile as the last.</p>
+      </div>
+    </div>
+    <div class="container" style="padding-left:52px;padding-right:52px">
+      <div class="product-grid">
+        <!-- Card 1: Brown -->
+        <div class="product-card">
+          <div class="product-card-img">
+            <img src="https://www.lunaveros.shop/cdn/shop/files/hf_20260623_083248_335fd4c3-d9fe-4b73-802d-0058e2417856.jpg?v=1782284273&width=700" alt="Jacket Brown">
+            <div class="product-card-img-alt"><img src="https://www.lunaveros.shop/cdn/shop/files/hf_20260623_083612_090edfdd-acf6-4363-a087-3e0b3ad49cbf.jpg?v=1782283884&width=700" alt="Jacket Brown alt"></div>
+            <div class="product-card-tags"><span class="tag tag-sale">40% Off</span><span class="tag tag-limited">Limited</span></div>
+            <div class="product-card-wishlist" onclick="toggleWishlist(this)"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <button class="product-card-atc" onclick="addToCart('Wool Blend Splicing Jacket','Brown','M',58.99,event)">Add to Cart — $58.99</button>
+          </div>
+          <div class="product-card-body">
+            <div class="product-card-brand">Lunavero</div>
+            <div class="product-card-name">Wool Blend Splicing Jacket</div>
+            <div class="product-card-prices">
+              <span class="price-sale">$58.99</span>
+              <span class="price-original">$98.00</span>
+              <span class="price-save">Save 40%</span>
+            </div>
+            <div class="product-card-colors">
+              <div class="color-swatch color-camel active" title="Brown"></div>
+              <div class="color-swatch color-black" title="Black"></div>
+              <div class="color-swatch color-grey" title="Grey"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Card 2: Black -->
+        <div class="product-card">
+          <div class="product-card-img">
+            <img src="https://www.lunaveros.shop/cdn/shop/files/hf_20260623_083709_e9ea0481-073f-42fa-8937-9d3e81022160.jpg?v=1782283843&width=700" alt="Jacket Black">
+            <div class="product-card-img-alt"><img src="https://www.lunaveros.shop/cdn/shop/files/hf_20260623_083247_a326e35c-bd46-40db-8aad-8d8e6748eccc.jpg?v=1782283841&width=700" alt="Jacket Black alt"></div>
+            <div class="product-card-tags"><span class="tag tag-new">New</span><span class="tag tag-limited">Bestseller</span></div>
+            <div class="product-card-wishlist" onclick="toggleWishlist(this)"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <button class="product-card-atc" onclick="addToCart('Wool Blend Splicing Jacket','Black','M',58.99,event)">Add to Cart — $58.99</button>
+          </div>
+          <div class="product-card-body">
+            <div class="product-card-brand">Lunavero</div>
+            <div class="product-card-name">Wool Blend Splicing Jacket</div>
+            <div class="product-card-prices">
+              <span class="price-sale">$58.99</span>
+              <span class="price-original">$98.00</span>
+              <span class="price-save">Save 40%</span>
+            </div>
+            <div class="product-card-colors">
+              <div class="color-swatch color-camel" title="Brown"></div>
+              <div class="color-swatch color-black active" title="Black"></div>
+              <div class="color-swatch color-grey" title="Grey"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Card 3: Camel -->
+        <div class="product-card">
+          <div class="product-card-img">
+            <img src="https://www.lunaveros.shop/cdn/shop/files/hf_20260623_084717_2899fd62-cae3-43b4-b19c-976ead0083a8.jpg?v=1782283847&width=700" alt="Jacket Camel">
+            <div class="product-card-img-alt"><img src="https://www.lunaveros.shop/cdn/shop/files/hf_20260623_083248_335fd4c3-d9fe-4b73-802d-0058e2417856.jpg?v=1782284273&width=700" alt="Jacket Camel alt"></div>
+            <div class="product-card-tags"><span class="tag tag-sale">40% Off</span></div>
+            <div class="product-card-wishlist" onclick="toggleWishlist(this)"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <button class="product-card-atc" onclick="addToCart('Wool Blend Splicing Jacket','Camel','M',58.99,event)">Add to Cart — $58.99</button>
+          </div>
+          <div class="product-card-body">
+            <div class="product-card-brand">Lunavero</div>
+            <div class="product-card-name">Wool Blend Splicing Jacket</div>
+            <div class="product-card-prices">
+              <span class="price-sale">$58.99</span>
+              <span class="price-original">$98.00</span>
+              <span class="price-save">Save 40%</span>
+            </div>
+            <div class="product-card-colors">
+              <div class="color-swatch color-camel" title="Brown"></div>
+              <div class="color-swatch color-black" title="Black"></div>
+              <div class="color-swatch color-grey active" title="Camel"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY SPLIT -->
+  <div class="divider"></div>
+  <section id="home-story" class="story-split">
+    <div class="story-img">
+      <img src="https://www.lunaveros.shop/cdn/shop/files/hf_20260623_083247_a326e35c-bd46-40db-8aad-8d8e6748eccc.jpg?v=1782283841&width=900" alt="Jacket worn, lifestyle">
+    </div>
+    <div class="story-content">
+      <p class="sec-eye">Our Philosophy</p>
+      <h2 class="sec-h2">Modern outerwear,<br>honest <em>pricing.</em></h2>
+      <p class="sec-p">Lunavero was built on a simple idea: premium doesn't have to mean overpriced. Every piece is designed with intention — the right materials, the right fit, the right price.</p>
+      <ul class="story-list">
+        <li>Premium wool-blend construction that lasts</li>
+        <li>Sizes XS to 5XL — a real fit for every body</li>
+        <li>Priced fairly because quality should be accessible</li>
+        <li>Ships within 24 hours from order placement</li>
+      </ul>
+      <button class="btn btn-dark" onclick="showPage('product')">See the jacket →</button>
+    </div>
+  </section>
+
+  <!-- DETAILS FEATURE (dark) -->
+  <section class="details-sec">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:center">
+        <div class="details-content" style="padding-right:72px">
+          <p class="sec-eye">Designed in the details</p>
+          <h2 class="sec-h2" style="color:#f0e8dc">The little things<br>you'll <em>notice.</em></h2>
+          <p class="sec-p" style="color:#666;max-width:400px">Every Lunavero is finished with the details that make a piece feel expensive — because it should.</p>
+          <div class="details-features">
+            <div class="detail-feat">
+              <div class="detail-feat-ico"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div><div class="detail-feat-title">Structured notch lapel</div><div class="detail-feat-text">Holds its shape all day. Dressy enough for the office, easy enough for weekends.</div></div>
+            </div>
+            <div class="detail-feat">
+              <div class="detail-feat-ico"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div><div class="detail-feat-title">Contrast ribbed-knit sleeves</div><div class="detail-feat-text">Soft and stretchy — moves with you. Cosy enough for mornings, polished enough for dinner.</div></div>
+            </div>
+            <div class="detail-feat">
+              <div class="detail-feat-ico"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div><div class="detail-feat-title">Double-breasted buttons</div><div class="detail-feat-text">Clean hardware that elevates the entire look. A finishing touch that says everything.</div></div>
+            </div>
+          </div>
+          <button class="btn btn-camel" onclick="showPage('product')">Explore all details</button>
+        </div>
+        <div class="details-grid">
+          <div class="detail-card">
+            <div class="detail-card-img"><img src="https://www.lunaveros.shop/cdn/shop/files/hf_20260623_090426_fcdde33d-8798-47eb-a49d-4b55a98c328f.png?v=1782283859&width=600" alt="Double-breasted buttons"></div>
+            <div class="detail-card-label">Double-breasted buttons</div>
+          </div>
+          <div class="detail-card">
+            <div class="detail-card-img"><img src="https://www.lunaveros.shop/cdn/shop/files/hf_20260623_090103_aeea1991-e642-495e-a21a-e9c1ced09690.png?v=1782283860&width=600" alt="Tailored collar"></div>
+            <div class="detail-card-label">Tailored collar</div>
+          </div>
+          <div class="detail-card">
+            <div class="detail-card-img"><img src="https://www.lunaveros.shop/cdn/shop/files/hf_20260623_090051_b3c833b8-70a2-409d-8b66-882010b593fd.jpg?v=1782283846&width=600" alt="Ribbed splicing sleeve"></div>
+            <div class="detail-card-label">Ribbed splicing sleeve</div>
+          </div>
+          <div class="detail-card">
+            <div class="detail-card-img"><img src="https://www.lunaveros.shop/cdn/shop/files/hf_20260623_083709_e9ea0481-073f-42fa-8937-9d3e81022160.jpg?v=1782283843&width=600" alt="Relaxed silhouette"></div>
+            <div class="detail-card-label">Relaxed silhouette</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESS -->
+  <div class="press-sec">
+    <div class="press-inner">
+      <span class="press-label">As featured in</span>
+      <span class="press-logo">VOGUE</span>
+      <span class="press-logo">Harper's Bazaar</span>
+      <span class="press-logo">REFINERY29</span>
+      <span class="press-logo">Who What Wear</span>
+      <span class="press-logo">ELLE</span>
+    </div>
+  </div>
+
+  <!-- REVIEWS -->
+  <section class="reviews-sec">
+    <div class="container">
+      <div class="reviews-header">
+        <div>
+          <p class="sec-eye">Customer reviews</p>
+          <h2 class="sec-h2">What they're <em>saying.</em></h2>
+        </div>
+        <div class="reviews-score">
+          <div class="reviews-big-score">4.9</div>
+          <div class="reviews-score-right">
+            <div class="stars-row">
+              <span class="star"><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.78l-4 3.9.94 5.5L10 13.77l-4.94 2.41.94-5.5-4-3.9 5.61-.94z"/></svg></span>
+              <span class="star"><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.78l-4 3.9.94 5.5L10 13.77l-4.94 2.41.94-5.5-4-3.9 5.61-.94z"/></svg></span>
+              <span class="star"><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.78l-4 3.9.94 5.5L10 13.77l-4.94 2.41.94-5.5-4-3.9 5.61-.94z"/></svg></span>
+              <span class="star"><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.78l-4 3.9.94 5.5L10 13.77l-4.94 2.41.94-5.5-4-3.9 5.61-.94z"/></svg></span>
+              <span class="star"><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.78l-4 3.9.94 5.5L10 13.77l-4.94 2.41.94-5.5-4-3.9 5.61-.94z"/></svg></span>
+            </div>
+            <div class="reviews-count">Based on 2,140+ verified reviews</div>
+          </div>
+        </div>
+      </div>
+      <div class="reviews-grid">
+        <div class="rev-card">
+          <div class="rev-quote-mark">"</div>
+          <div class="rev-stars"><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.78l-4 3.9.94 5.5L10 13.77l-4.94 2.41.94-5.5-4-3.9 5.61-.94z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.78l-4 3.9.94 5.5L10 13.77l-4.94 2.41.94-5.5-4-3.9 5.61-.94z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.78l-4 3.9.94 5.5L10 13.77l-4.94 2.41.94-5.5-4-3.9 5.61-.94z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.78l-4 3.9.94 5.5L10 13.77l-4.94 2.41.94-5.5-4-3.9 5.61-.94z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.78l-4 3.9.94 5.5L10 13.77l-4.94 2.41.94-5.5-4-3.9 5.61-.94z"/></svg></div>
+          <p class="rev-text">Obsessed. The wool feels so much more expensive than it was, and the knit sleeves make it comfy enough to wear all day. Got the camel and immediately ordered the grey.</p>
+          <div class="rev-author">
+            <img class="rev-av" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&h=80&auto=format&fit=crop" alt="Sofia">
+            <div><div class="rev-name">Sofia R.</div><div class="rev-detail">Camel, M</div><div class="rev-verified"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Verified Buyer</div></div>
+          </div>
+        </div>
+        <div class="rev-card">
+          <div class="rev-quote-mark">"</div>
+          <div class="rev-stars"><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.78l-4 3.9.94 5.5L10 13.77l-4.94 2.41.94-5.5-4-3.9 5.61-.94z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.78l-4 3.9.94 5.5L10 13.77l-4.94 2.41.94-5.5-4-3.9 5.61-.94z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.78l-4 3.9.94 5.5L10 13.77l-4.94 2.41.94-5.5-4-3.9 5.61-.94z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.78l-4 3.9.94 5.5L10 13.77l-4.94 2.41.94-5.5-4-3.9 5.61-.94z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.78l-4 3.9.94 5.5L10 13.77l-4.94 2.41.94-5.5-4-3.9 5.61-.94z"/></svg></div>
+          <p class="rev-text">Finally a structured jacket that fits curves. I'm a 3XL and it's flattering without being boxy. The collar is absolutely gorgeous in person — photos don't do it justice.</p>
+          <div class="rev-author">
+            <img class="rev-av" src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=80&h=80&auto=format&fit=crop" alt="Maya">
+            <div><div class="rev-name">Maya T.</div><div class="rev-detail">Black, 3XL</div><div class="rev-verified"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Verified Buyer</div></div>
+          </div>
+        </div>
+        <div class="rev-card">
+          <div class="rev-quote-mark">"</div>
+          <div class="rev-stars"><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.78l-4 3.9.94 5.5L10 13.77l-4.94 2.41.94-5.5-4-3.9 5.61-.94z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.78l-4 3.9.94 5.5L10 13.77l-4.94 2.41.94-5.5-4-3.9 5.61-.94z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.78l-4 3.9.94 5.5L10 13.77l-4.94 2.41.94-5.5-4-3.9 5.61-.94z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.78l-4 3.9.94 5.5L10 13.77l-4.94 2.41.94-5.5-4-3.9 5.61-.94z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.78l-4 3.9.94 5.5L10 13.77l-4.94 2.41.94-5.5-4-3.9 5.61-.94z"/></svg></div>
+          <p class="rev-text">Shipped fast and looks exactly like the photos. Throwing it over jeans or a dress — it just works. Already my most-reached-for piece this winter.</p>
+          <div class="rev-author">
+            <img class="rev-av" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&auto=format&fit=crop" alt="Jenna">
+            <div><div class="rev-name">Jenna L.</div><div class="rev-detail">Brown, L</div><div class="rev-verified"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Verified Buyer</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="nl-img">
+      <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=800&auto=format&fit=crop&q=80" alt="Fashion editorial">
+      <div class="nl-overlay"></div>
+    </div>
+    <div class="nl-panel">
+      <p class="nl-eye">Early access</p>
+      <h2 class="nl-h2">Be first. Always.</h2>
+      <p class="nl-p">New drops, exclusive discounts, and styling guides — straight to your inbox. No noise, just the good stuff.</p>
+      <div class="nl-form">
+        <input class="nl-input" type="email" placeholder="your@email.com" id="nlInput">
+        <button class="nl-btn" onclick="handleNewsletter()">Subscribe</button>
+      </div>
+      <p class="nl-note" id="nlNote">🔒 No spam. Unsubscribe anytime.</p>
+    </div>
+  </section>
+
+  <!-- SIZE GUIDE -->
+  <section class="sizing-sec">
+    <div class="container">
+      <div class="text-center sec-head">
+        <p class="sec-eye">Find your fit</p>
+        <h2 class="sec-h2">Size Guide</h2>
+        <p class="sec-p text-center" style="margin:0 auto">Measurements in centimetres. If you're between sizes or prefer a roomier layering fit, size up.</p>
+      </div>
+      <table class="size-table">
+        <thead><tr><th>Size</th><th>Bust (cm)</th><th>Length (cm)</th><th>Sleeve (cm)</th><th>Shoulder (cm)</th></tr></thead>
+        <tbody>
+          <tr><td>XS</td><td>92</td><td>66</td><td>60.5</td><td>38</td></tr>
+          <tr><td>S</td><td>98</td><td>67</td><td>61</td><td>39</td></tr>
+          <tr><td>M</td><td>103</td><td>68</td><td>61</td><td>40</td></tr>
+          <tr><td>L</td><td>108</td><td>69</td><td>61.5</td><td>41</td></tr>
+          <tr><td>XL</td><td>113</td><td>70</td><td>61.5</td><td>42</td></tr>
+          <tr><td>2XL</td><td>118</td><td>71</td><td>62</td><td>43</td></tr>
+          <tr><td>3XL</td><td>123</td><td>72</td><td>62</td><td>44</td></tr>
+          <tr><td>4XL</td><td>128</td><td>73</td><td>62.5</td><td>45</td></tr>
+          <tr><td>5XL</td><td>133</td><td>74</td><td>62.5</td><td>46</td></tr>
+        </tbody>
+      </table>
+      <p class="size-tip">Note: due to different manual measurement methods, please allow a 2–4 cm difference.</p>
+    </div>
+  </section>
+
+</div><!-- /home -->
+
+
+<!-- ══════════════════════════════════════════
+     ██████ PRODUCT PAGE ██████
+══════════════════════════════════════════ -->
+<div id="page-product" class="page">
+  <div class="breadcrumb">
+    <a onclick="showPage('home')">Home</a>
+    <span class="breadcrumb-sep">›</span>
+    <a onclick="showPage('home')">All Products</a>
+    <span class="breadcrumb-sep">›</span>
+    <span style="color:var(--ink)">Women's Wool Blend Splicing Jacket</span>
+  </div>
+
+  <!-- PRODUCT HERO -->
+  <div class="product-hero">
+    <!-- Gallery -->
+    <div class="gallery-col">
+      <div class="gallery-main">
+        <img id="mainGalleryImg"
+             src="https://www.lunaveros.shop/cdn/shop/files/hf_20260623_083248_335fd4c3-d9fe-4b73-802d-0058e2417856.jpg?v=1782284273&width=900"
+             alt="Women's Wool Blend Splicing Jacket main view">
+        <div class="gallery-badge-abs">
+          <span class="tag tag-sale">Save 40%</span>
+        </div>
+      </div>
+      <div class="gallery-thumbs">
+        <div class="gallery-thumb active" onclick="switchGallery(this,'https://www.lunaveros.shop/cdn/shop/files/hf_20260623_083248_335fd4c3-d9fe-4b73-802d-0058e2417856.jpg?v=1782284273&width=900')">
+          <img src="https://www.lunaveros.shop/cdn/shop/files/hf_20260623_083248_335fd4c3-d9fe-4b73-802d-0058e2417856.jpg?v=1782284273&width=200" alt="View 1">
+        </div>
+        <div class="gallery-thumb" onclick="switchGallery(this,'https://www.lunaveros.shop/cdn/shop/files/hf_20260623_083612_090edfdd-acf6-4363-a087-3e0b3ad49cbf.jpg?v=1782283884&width=900')">
+          <img src="https://www.lunaveros.shop/cdn/shop/files/hf_20260623_083612_090edfdd-acf6-4363-a087-3e0b3ad49cbf.jpg?v=1782283884&width=200" alt="View 2">
+        </div>
+        <div class="gallery-thumb" onclick="switchGallery(this,'https://www.lunaveros.shop/cdn/shop/files/hf_20260623_083709_e9ea0481-073f-42fa-8937-9d3e81022160.jpg?v=1782283843&width=900')">
+          <img src="https://www.lunaveros.shop/cdn/shop/files/hf_20260623_083709_e9ea0481-073f-42fa-8937-9d3e81022160.jpg?v=1782283843&width=200" alt="View 3">
+        </div>
+        <div class="gallery-thumb" onclick="switchGallery(this,'https://www.lunaveros.shop/cdn/shop/files/hf_20260623_083247_a326e35c-bd46-40db-8aad-8d8e6748eccc.jpg?v=1782283841&width=900')">
+          <img src="https://www.lunaveros.shop/cdn/shop/files/hf_20260623_083247_a326e35c-bd46-40db-8aad-8d8e6748eccc.jpg?v=1782283841&width=200" alt="View 4">
+        </div>
+        <div class="gallery-thumb" onclick="switchGallery(this,'https://www.lunaveros.shop/cdn/shop/files/hf_20260623_084717_2899fd62-cae3-43b4-b19c-976ead0083a8.jpg?v=1782283847&width=900')">
+          <img src="https://www.lunaveros.shop/cdn/shop/files/hf_20260623_084717_2899fd62-cae3-43b4-b19c-976ead0083a8.jpg?v=1782283847&width=200" alt="View 5">
+        </div>
+      </div>
+    </div>
+
+    <!-- Info -->
+    <div class="product-info-col">
+      <div class="product-brand">LUNAVERO</div>
+      <h1 class="product-h1">Wool Blend<br>Splicing Jacket</h1>
+      <div class="product-rating">
+        <div class="product-rating-stars">
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.78l-4 3.9.94 5.5L10 13.77l-4.94 2.41.94-5.5-4-3.9 5.61-.94z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.78l-4 3.9.94 5.5L10 13.77l-4.94 2.41.94-5.5-4-3.9 5.61-.94z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.78l-4 3.9.94 5.5L10 13.77l-4.94 2.41.94-5.5-4-3.9 5.61-.94z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.78l-4 3.9.94 5.5L10 13.77l-4.94 2.41.94-5.5-4-3.9 5.61-.94z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.78l-4 3.9.94 5.5L10 13.77l-4.94 2.41.94-5.5-4-3.9 5.61-.94z"/></svg>
+        </div>
+        <span class="product-rating-text">4.9</span>
+        <span class="product-rating-ct">· 2,140+ reviews</span>
+      </div>
+      <div class="product-price-row">
+        <span class="pp-sale">$58.99</span>
+        <span class="pp-orig">$98.00</span>
+        <span class="pp-save">Save 40%</span>
+      </div>
+
+      <!-- Color -->
+      <div class="product-section">
+        <div class="product-section-head">
+          <span class="ps-label">Color — <strong id="selectedColor">Brown</strong></span>
+        </div>
+        <div class="color-options">
+          <div class="color-option active" onclick="selectColor(this,'Brown')">
+            <div class="color-option-swatch" style="background:#8B6343"></div>
+            <div class="color-option-name">Brown</div>
+          </div>
+          <div class="color-option" onclick="selectColor(this,'Black')">
+            <div class="color-option-swatch" style="background:#1a1a1a"></div>
+            <div class="color-option-name">Black</div>
+          </div>
+          <div class="color-option" onclick="selectColor(this,'Camel')">
+            <div class="color-option-swatch" style="background:#C4954A"></div>
+            <div class="color-option-name">Camel</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Size -->
+      <div class="product-section">
+        <div class="product-section-head">
+          <span class="ps-label">Size — <strong id="selectedSize">Select a size</strong></span>
+          <span class="ps-link" onclick="document.getElementById('sizeModal').style.display='flex'">Size guide</span>
+        </div>
+        <div class="size-grid">
+          <button class="size-btn" onclick="selectSize(this,'XS')">XS</button>
+          <button class="size-btn" onclick="selectSize(this,'S')">S</button>
+          <button class="size-btn" onclick="selectSize(this,'M')">M</button>
+          <button class="size-btn" onclick="selectSize(this,'L')">L</button>
+          <button class="size-btn" onclick="selectSize(this,'XL')">XL</button>
+          <button class="size-btn" onclick="selectSize(this,'2XL')">2XL</button>
+          <button class="size-btn" onclick="selectSize(this,'3XL')">3XL</button>
+          <button class="size-btn" onclick="selectSize(this,'4XL')">4XL</button>
+          <button class="size-btn" onclick="selectSize(this,'5XL')">5XL</button>
+        </div>
+      </div>
+
+      <!-- Qty & Add -->
+      <div class="product-section" style="border-bottom:none">
+        <div class="qty-row">
+          <div class="qty-ctrl">
+            <button class="qty-dec" onclick="prodQtyChange(-1)">−</button>
+            <div class="qty-val" id="prodQty">1</div>
+            <button class="qty-inc" onclick="prodQtyChange(1)">+</button>
+          </div>
+          <div class="stock-note">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            In stock · ships in 24h
+          </div>
+        </div>
+        <div class="product-actions">
+          <button class="btn btn-camel btn-full btn-lg" onclick="productAddToCart()">
+            <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            Add to cart — $58.99
+          </button>
+          <button class="btn btn-dark btn-full btn-lg" onclick="productAddToCart();setTimeout(()=>{showPage('checkout')},400)">
+            <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Buy it now
+          </button>
+        </div>
+        <div class="product-perks">
+          <div class="product-perk">
+            <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            <p>Free worldwide shipping</p>
+          </div>
+          <div class="product-perk">
+            <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <p>30-day returns</p>
+          </div>
+          <div class="product-perk">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <p>Secure checkout</p>
+          </div>
+        </div>
+        <div class="product-accordion">
+          <div class="accordion-item open">
+            <div class="accordion-head" onclick="toggleAccordion(this)">
+              <h4>Product Details</h4><div class="accordion-icon"></div>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                A tailored wool-blend jacket made to layer effortlessly — from the office to the weekend. The spliced panel detailing adds structure and a clean, modern silhouette that flatters without feeling bulky.<br><br>
+                · Insulating wool-blend felt body<br>
+                · Contrast ribbed-knit splicing sleeves<br>
+                · Structured notch-lapel suit collar<br>
+                · Double-breasted button styling<br>
+                · Available in XS–5XL
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-head" onclick="toggleAccordion(this)">
+              <h4>Size Guide</h4><div class="accordion-icon"></div>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                <table><thead><tr><th>Size</th><th>Bust</th><th>Length</th><th>Sleeve</th><th>Shoulder</th></tr></thead>
+                <tbody><tr><td>S</td><td>98cm</td><td>67cm</td><td>61cm</td><td>39cm</td></tr><tr><td>M</td><td>103cm</td><td>68cm</td><td>61cm</td><td>40cm</td></tr><tr><td>L</td><td>108cm</td><td>69cm</td><td>61.5cm</td><td>41cm</td></tr><tr><td>XL</td><td>113cm</td><td>70cm</td><td>61.5cm</td><td>42cm</td></tr></tbody></table>
+                <br>If between sizes, size up for a comfortable layering fit.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-head" onclick="toggleAccordion(this)">
+              <h4>Shipping & Returns</h4><div class="accordion-icon"></div>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                <strong>Shipping:</strong> Free worldwide. Orders ship within 24 hours. Standard delivery 5–9 business days with tracking.<br><br>
+                <strong>Returns:</strong> 30-day returns, no questions asked. Unworn with tags attached. Prepaid return label provided.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-head" onclick="toggleAccordion(this)">
+              <h4>Care Instructions</h4><div class="accordion-icon"></div>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                Dry clean recommended. Cool hand-wash acceptable — lay flat to dry. Avoid wringing the wool-blend body. Steam rather than iron to keep the structured collar crisp.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORY PANELS -->
+  <section class="product-story">
+    <div class="container text-center sec-head">
+      <p class="sec-eye">Why you'll live in it</p>
+      <h2 class="sec-h2">Designed in the <em>details.</em></h2>
+    </div>
+    <div class="story-panels">
+      <div class="story-panel">
+        <div class="story-panel-img"><img src="https://www.lunaveros.shop/cdn/shop/files/hf_20260623_084717_2899fd62-cae3-43b4-b19c-976ead0083a8.jpg?v=1782283847&width=900" alt="A collar that does the work"></div>
+        <div class="story-panel-text">
+          <div class="story-panel-num">01</div>
+          <h3 class="story-panel-title">A collar that does the work</h3>
+          <p>A sophisticated notch-lapel suit collar with clean splicing details gives the jacket a refined, put-together line — dressy enough for the office, easy enough for weekends.</p>
+          <div class="story-panel-bullets"><span>Structured notch lapel holds its shape</span><span>Double-breasted button styling</span></div>
+        </div>
+      </div>
+      <div class="story-panel">
+        <div class="story-panel-img"><img src="https://www.lunaveros.shop/cdn/shop/files/hf_20260623_083247_a326e35c-bd46-40db-8aad-8d8e6748eccc.jpg?v=1782283841&width=900" alt="Wool-blend warmth"></div>
+        <div class="story-panel-text">
+          <div class="story-panel-num">02</div>
+          <h3 class="story-panel-title">Wool-blend warmth, all-day soft</h3>
+          <p>A premium wool-blend body keeps you genuinely warm without the weight, while contrast ribbed-knit sleeves move with you. Cozy enough for mornings, polished enough for dinner.</p>
+          <div class="story-panel-bullets"><span>Insulating wool-blend felt body</span><span>Soft ribbed-knit splicing sleeves</span></div>
+        </div>
+      </div>
+      <div class="story-panel">
+        <div class="story-panel-img"><img src="https://www.lunaveros.shop/cdn/shop/files/hf_20260623_083709_e9ea0481-073f-42fa-8937-9d3e81022160.jpg?v=1782283843&width=900" alt="A fit for every body"></div>
+        <div class="story-panel-text">
+          <div class="story-panel-num">03</div>
+          <h3 class="story-panel-title">A fit for every body</h3>
+          <p>Extensive sizing from XS to 5XL means the same flattering, relaxed-tailored silhouette is made for you — not the other way around.</p>
+          <div class="story-panel-bullets"><span>True-to-size, relaxed tailoring</span><span>Nine sizes, XS through 5XL</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /product -->
+
+
+<!-- ══════════════════════════════════════════
+     ██████ CHECKOUT PAGE ██████
+══════════════════════════════════════════ -->
+<div id="page-checkout" class="page">
+  <div class="checkout-layout">
+    <div class="checkout-main">
+      <div class="checkout-logo">LUNA<span style="color:var(--camel)">VERO</span></div>
+      <div class="checkout-steps">
+        <div class="checkout-step done"><div class="checkout-step-num">✓</div><span>Cart</span></div>
+        <span class="checkout-step-sep">›</span>
+        <div class="checkout-step active"><div class="checkout-step-num">2</div><span>Information</span></div>
+        <span class="checkout-step-sep">›</span>
+        <div class="checkout-step pending"><div class="checkout-step-num">3</div><span>Shipping</span></div>
+        <span class="checkout-step-sep">›</span>
+        <div class="checkout-step pending"><div class="checkout-step-num">4</div><span>Payment</span></div>
+      </div>
+
+      <div class="checkout-section">
+        <h3>Contact Information</h3>
+        <div class="form-field"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="your@email.com"></div>
+        <label style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink2);cursor:pointer">
+          <input type="checkbox" checked style="accent-color:var(--camel)"> Email me with news and offers
+        </label>
+      </div>
+
+      <div class="checkout-section">
+        <h3>Delivery Address</h3>
+        <div class="form-row">
+          <div class="form-field" style="margin-bottom:0"><label class="form-label">First name</label><input class="form-input" placeholder="Jane"></div>
+          <div class="form-field" style="margin-bottom:0"><label class="form-label">Last name</label><input class="form-input" placeholder="Smith"></div>
+        </div>
+        <div class="form-field" style="margin-top:16px"><label class="form-label">Address</label><input class="form-input" placeholder="123 Main Street"></div>
+        <div class="form-field"><label class="form-label">Apartment, suite (optional)</label><input class="form-input" placeholder="Apt 4B"></div>
+        <div class="form-row">
+          <div class="form-field" style="margin-bottom:0"><label class="form-label">City</label><input class="form-input" placeholder="New York"></div>
+          <div class="form-field" style="margin-bottom:0"><label class="form-label">Postal code</label><input class="form-input" placeholder="10001"></div>
+        </div>
+        <div class="form-field" style="margin-top:16px">
+          <label class="form-label">Country</label>
+          <select class="form-select"><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>Germany</option><option>France</option><option selected>Other</option></select>
+        </div>
+        <div class="form-field"><label class="form-label">Phone (optional)</label><input class="form-input" placeholder="+1 555 000 0000"></div>
+      </div>
+
+      <div class="checkout-section">
+        <h3>Shipping Method</h3>
+        <div style="border:1px solid var(--camel);border-radius:var(--r);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;background:#fffdf9">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:16px;height:16px;border-radius:50%;border:2px solid var(--camel);display:flex;align-items:center;justify-content:center"><div style="width:8px;height:8px;border-radius:50%;background:var(--camel)"></div></div>
+            <div><div style="font-size:13.5px;font-weight:500">Standard Worldwide Shipping</div><div style="font-size:12px;color:var(--ink3);margin-top:2px">5–9 business days</div></div>
+          </div>
+          <div style="font-size:14px;color:var(--green);font-weight:500">FREE</div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px">
+        <a href="#" onclick="showPage('product');return false" style="font-size:13px;color:var(--ink3);display:flex;align-items:center;gap:6px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Return to product
+        </a>
+        <button class="btn btn-camel btn-lg" onclick="showToast('Order placed! You will receive a confirmation email shortly.')">Continue to payment →</button>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="checkout-sidebar">
+      <div class="checkout-section">
+        <h3>Order Summary</h3>
+        <div class="checkout-item">
+          <div style="position:relative">
+            <img class="checkout-item-img" src="https://www.lunaveros.shop/cdn/shop/files/hf_20260623_083248_335fd4c3-d9fe-4b73-802d-0058e2417856.jpg?v=1782284273&width=200" alt="Jacket">
+            <div class="checkout-item-badge" id="co-qty-badge">1</div>
+          </div>
+          <div class="checkout-item-info">
+            <div class="checkout-item-name">Women's Wool Blend Splicing Jacket</div>
+            <div class="checkout-item-meta" id="co-item-meta">Brown / M</div>
+          </div>
+          <div class="checkout-item-price">$58.99</div>
+        </div>
+      </div>
+      <div class="coupon-row">
+        <input class="coupon-input" placeholder="Discount code" id="couponInput">
+        <button class="coupon-btn" onclick="applyCoupon()">Apply</button>
+      </div>
+      <div id="couponMsg" style="font-size:12px;color:var(--green);margin-top:-8px;display:none">✓ Code applied — 10% off!</div>
+      <div class="co-divider"></div>
+      <div class="co-row"><span>Subtotal</span><span class="co-val">$58.99</span></div>
+      <div class="co-row"><span>Shipping</span><span class="co-free co-val">Free</span></div>
+      <div class="co-row" id="co-discount-row" style="display:none;color:var(--green)"><span>Discount (10%)</span><span class="co-val">−$5.90</span></div>
+      <div class="co-divider"></div>
+      <div class="co-row total"><span>Total</span><div><span style="font-size:12px;color:var(--ink3);margin-right:6px">USD</span><span class="co-val" id="coTotal">$58.99</span></div></div>
+      <div class="co-secure"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Secure & encrypted checkout</div>
+      <div class="pay-methods">
+        <span class="pay-badge">VISA</span>
+        <span class="pay-badge">Mastercard</span>
+        <span class="pay-badge">AMEX</span>
+        <span class="pay-badge">PayPal</span>
+        <span class="pay-badge">Apple Pay</span>
+        <span class="pay-badge">Shop Pay</span>
+      </div>
+    </div>
+  </div>
+</div><!-- /checkout -->
+
+
+<!-- ══════════════════════════════════════════
+     ██████ CONTACT PAGE ██████
+══════════════════════════════════════════ -->
+<div id="page-contact" class="page">
+  <div class="contact-hero">
+    <div class="container text-center">
+      <p class="sec-eye">We're here to help</p>
+      <h1 class="sec-h2" style="font-size:48px">Get in <em>touch.</em></h1>
+      <p class="sec-p text-center" style="margin:0 auto">Our team typically responds within a few hours. We'd love to hear from you.</p>
+    </div>
+  </div>
+  <div class="contact-grid" style="max-width:1100px;margin:0 auto">
+    <div class="contact-info">
+      <p class="sec-eye" style="justify-content:flex-start">Contact methods</p>
+      <h2 class="sec-h2" style="font-size:32px">We'll get back<br>to you <em>fast.</em></h2>
+      <div class="contact-methods">
+        <div class="contact-method">
+          <div class="contact-method-ico"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><div class="contact-method-title">Email</div><div class="contact-method-detail">hello@lunaveros.shop<br>Responses within a few hours</div></div>
+        </div>
+        <div class="contact-method">
+          <div class="contact-method-ico"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+          <div><div class="contact-method-title">Order Tracking</div><div class="contact-method-detail">Tracking is emailed when your jacket ships — usually within 24 hours of ordering.</div></div>
+        </div>
+        <div class="contact-method">
+          <div class="contact-method-ico"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></div>
+          <div><div class="contact-method-title">Returns</div><div class="contact-method-detail">30-day hassle-free returns. Email us and we'll send a prepaid label.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-panel">
+      <p class="sec-eye" style="justify-content:flex-start">Send a message</p>
+      <h2 class="sec-h2" style="font-size:28px;margin-bottom:24px">What's on your mind?</h2>
+      <div class="form-row">
+        <div class="form-field"><label class="form-label">First name</label><input class="form-input" placeholder="Jane"></div>
+        <div class="form-field"><label class="form-label">Last name</label><input class="form-input" placeholder="Smith"></div>
+      </div>
+      <div class="form-field"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="your@email.com"></div>
+      <div class="form-field">
+        <label class="form-label">Subject</label>
+        <select class="form-select">
+          <option>Order inquiry</option>
+          <option>Returns & refunds</option>
+          <option>Sizing question</option>
+          <option>Shipping & tracking</option>
+          <option>Product feedback</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-field"><label class="form-label">Message</label><textarea class="form-textarea" placeholder="Tell us how we can help…"></textarea></div>
+      <button class="btn btn-camel btn-full btn-lg" onclick="submitContact()">Send Message</button>
+      <div class="form-success" id="contactSuccess">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        Message sent! We'll get back to you within a few hours.
+      </div>
+    </div>
+  </div>
+</div><!-- /contact -->
+
+
+<!-- ══════════════════════════════════════════
+     ██████ POLICY PAGES ██████
+══════════════════════════════════════════ -->
+
+<!-- SHIPPING -->
+<div id="page-shipping" class="page">
+  <div class="policy-page">
+    <h1>Shipping Policy</h1>
+    <p class="policy-date">Last updated: June 2026</p>
+    <div class="highlight-box"><p>🚚 <strong>Free worldwide shipping on every order.</strong> No minimum spend, no exceptions.</p></div>
+    <h2>Processing Time</h2>
+    <p>All orders are processed and dispatched within 24 hours of placement (excluding weekends and public holidays). You will receive a tracking number by email the moment your jacket leaves our warehouse.</p>
+    <h2>Delivery Times</h2>
+    <ul>
+      <li>United States: 5–8 business days</li>
+      <li>United Kingdom: 5–9 business days</li>
+      <li>Europe: 6–10 business days</li>
+      <li>Australia & NZ: 7–12 business days</li>
+      <li>Rest of World: 8–14 business days</li>
+    </ul>
+    <h2>Order Tracking</h2>
+    <p>Once your order ships, you'll receive a tracking link via email. You can also reach out to us at hello@lunaveros.shop with your order number and we'll provide a status update within a few hours.</p>
+    <h2>Customs & Duties</h2>
+    <p>Lunavero ships from our fulfilment centres and covers all export costs. Import duties and local taxes may apply depending on your country — these are the responsibility of the recipient. Most orders in the US, UK, EU, Canada, and Australia ship duty-paid.</p>
+    <button class="btn btn-dark" onclick="showPage('home')" style="margin-top:24px">← Back to home</button>
+  </div>
+</div>
+
+<!-- RETURNS -->
+<div id="page-returns" class="page">
+  <div class="policy-page">
+    <h1>Returns Policy</h1>
+    <p class="policy-date">Last updated: June 2026</p>
+    <div class="highlight-box"><p>🔄 <strong>30-day returns, no questions asked.</strong> If you're not happy, we make it right.</p></div>
+    <h2>Return Eligibility</h2>
+    <p>Items must be returned within 30 days of delivery. To be eligible, your item must be unworn, unwashed, and with all original tags attached. Items returned in any other condition may be refused.</p>
+    <h2>How to Return</h2>
+    <ul>
+      <li>Email us at hello@lunaveros.shop with your order number and reason for return</li>
+      <li>We'll send a prepaid return shipping label within 24 hours</li>
+      <li>Package your item securely and drop it off at the nearest carrier location</li>
+      <li>Refunds are processed within 3–5 business days of receiving your return</li>
+    </ul>
+    <h2>Refunds</h2>
+    <p>Your refund will be issued to the original payment method. Please allow 5–10 business days for the funds to appear in your account depending on your bank or payment provider.</p>
+    <h2>Exchanges</h2>
+    <p>We currently process exchanges as a return plus a new order. This is the fastest way to get your new size or colour, as it avoids waiting for stock to be reserved through a traditional exchange process.</p>
+    <button class="btn btn-dark" onclick="showPage('home')" style="margin-top:24px">← Back to home</button>
+  </div>
+</div>
+
+<!-- PRIVACY -->
+<div id="page-privacy" class="page">
+  <div class="policy-page">
+    <h1>Privacy Policy</h1>
+    <p class="policy-date">Last updated: June 2026</p>
+    <p>Lunavero ("we," "us," or "our") is committed to protecting your personal information and your right to privacy. This policy explains what information we collect, how we use it, and the choices you have about it.</p>
+    <h2>Information We Collect</h2>
+    <ul>
+      <li>Personal identification information: name, email address, shipping address, phone number</li>
+      <li>Payment information: processed securely by our payment processors — we never store card details</li>
+      <li>Usage data: pages visited, time on site, browser type — used to improve your experience</li>
+      <li>Communications: emails or messages you send us</li>
+    </ul>
+    <h2>How We Use Your Information</h2>
+    <ul>
+      <li>To process and fulfil your orders</li>
+      <li>To send order confirmations and shipping updates</li>
+      <li>To respond to customer service enquiries</li>
+      <li>To send promotional emails (only with your consent)</li>
+    </ul>
+    <h2>Your Rights</h2>
+    <p>You have the right to access, correct, or delete your personal data at any time. To exercise any of these rights, contact us at hello@lunaveros.shop.</p>
+    <button class="btn btn-dark" onclick="showPage('home')" style="margin-top:24px">← Back to home</button>
+  </div>
+</div>
+
+<!-- TERMS -->
+<div id="page-terms" class="page">
+  <div class="policy-page">
+    <h1>Terms of Service</h1>
+    <p class="policy-date">Last updated: June 2026</p>
+    <p>By accessing and using lunaveros.shop, you agree to be bound by these Terms of Service. Please read them carefully before making a purchase.</p>
+    <h2>Use of the Site</h2>
+    <p>You agree to use this site only for lawful purposes and in a way that does not infringe the rights of others. You must not use our site to transmit unsolicited commercial communications or to misrepresent your identity.</p>
+    <h2>Products & Pricing</h2>
+    <p>All prices are displayed in USD and are subject to change without notice. We reserve the right to refuse or cancel any order at our discretion. If we cancel your order, you will receive a full refund to your original payment method.</p>
+    <h2>Intellectual Property</h2>
+    <p>All content on this site, including text, images, logos, and design elements, is the intellectual property of Lunavero and may not be reproduced without written permission.</p>
+    <h2>Limitation of Liability</h2>
+    <p>To the fullest extent permitted by law, Lunavero shall not be liable for any indirect, incidental, or consequential damages arising from your use of this site or purchase of our products.</p>
+    <h2>Governing Law</h2>
+    <p>These Terms of Service are governed by and construed in accordance with applicable law. Any disputes shall be resolved through binding arbitration.</p>
+    <button class="btn btn-dark" onclick="showPage('home')" style="margin-top:24px">← Back to home</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     SIZE MODAL
+══════════════════════════════════════════ -->
+<div id="sizeModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:800;align-items:center;justify-content:center">
+  <div style="background:#fff;max-width:680px;width:90%;padding:40px;max-height:85vh;overflow-y:auto;position:relative">
+    <button onclick="document.getElementById('sizeModal').style.display='none'" style="position:absolute;top:16px;right:20px;font-size:22px;color:var(--ink3);cursor:pointer">✕</button>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:28px;margin-bottom:8px">Size Guide</h2>
+    <p style="font-size:13px;color:var(--ink3);margin-bottom:24px">All measurements in centimetres. Size up for a roomier layering fit.</p>
+    <table class="size-table">
+      <thead><tr><th>Size</th><th>Bust</th><th>Length</th><th>Sleeve</th><th>Shoulder</th></tr></thead>
+      <tbody>
+        <tr><td>XS</td><td>92</td><td>66</td><td>60.5</td><td>38</td></tr>
+        <tr><td>S</td><td>98</td><td>67</td><td>61</td><td>39</td></tr>
+        <tr><td>M</td><td>103</td><td>68</td><td>61</td><td>40</td></tr>
+        <tr><td>L</td><td>108</td><td>69</td><td>61.5</td><td>41</td></tr>
+        <tr><td>XL</td><td>113</td><td>70</td><td>61.5</td><td>42</td></tr>
+        <tr><td>2XL</td><td>118</td><td>71</td><td>62</td><td>43</td></tr>
+        <tr><td>3XL</td><td>123</td><td>72</td><td>62</td><td>44</td></tr>
+        <tr><td>4XL</td><td>128</td><td>73</td><td>62.5</td><td>45</td></tr>
+        <tr><td>5XL</td><td>133</td><td>74</td><td>62.5</td><td>46</td></tr>
+      </tbody>
+    </table>
+    <p class="size-tip" style="margin-top:16px">Allow 2–4 cm difference due to manual measurement.</p>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     FOOTER (shared across all pages)
+══════════════════════════════════════════ -->
+<footer class="site-footer" id="siteFooter">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="f-logo">LUNA<span style="color:var(--camel)">VERO</span></div>
+      <p class="f-tagline">Modern, considered outerwear for women — premium materials, honest pricing, fit for every body.</p>
+      <div class="footer-social">
+        <a class="f-soc" href="#" title="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a class="f-soc" href="#" title="TikTok"><svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
+        <a class="f-soc" href="#" title="Pinterest"><svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.236 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.78 1.172-4.97 1.172-4.97s-.299-.598-.299-1.482c0-1.388.806-2.428 1.808-2.428.852 0 1.265.64 1.265 1.408 0 .858-.546 2.141-.828 3.33-.236.995.499 1.806 1.476 1.806 1.771 0 3.132-1.867 3.132-4.562 0-2.387-1.715-4.054-4.163-4.054-2.836 0-4.5 2.126-4.5 4.325 0 .856.33 1.775.741 2.276a.3.3 0 0 1 .069.286c-.075.314-.243.995-.276 1.134-.044.183-.146.222-.337.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.966-.527-2.292-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg></a>
+        <a class="f-soc" href="#" title="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <p class="f-col-h">Shop</p>
+      <div class="f-links">
+        <a href="#" onclick="showPage('product');return false">The Splicing Jacket</a>
+        <a href="#" onclick="showPage('product');return false">All Colours</a>
+        <a href="#" onclick="showPage('home');document.getElementById('home-story').scrollIntoView({behavior:'smooth'});return false">Our Story</a>
+        <a href="#" onclick="showPage('home');return false">Size Guide</a>
+      </div>
+    </div>
+    <div>
+      <p class="f-col-h">Help</p>
+      <div class="f-links">
+        <a href="#" onclick="showPage('shipping');return false">Shipping Policy</a>
+        <a href="#" onclick="showPage('returns');return false">Returns</a>
+        <a href="#" onclick="showPage('contact');return false">Contact Us</a>
+        <a href="#" onclick="showPage('product');return false">FAQ</a>
+      </div>
+    </div>
+    <div>
+      <p class="f-col-h">Legal</p>
+      <div class="f-links">
+        <a href="#" onclick="showPage('privacy');return false">Privacy Policy</a>
+        <a href="#" onclick="showPage('terms');return false">Terms of Service</a>
+        <a href="#" onclick="showPage('returns');return false">Refund Policy</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="f-copy">© 2026 Lunavero. All rights reserved.</span>
+    <div class="f-pay-icons">
+      <span class="f-pay-icon">VISA</span>
+      <span class="f-pay-icon">Mastercard</span>
+      <span class="f-pay-icon">AMEX</span>
+      <span class="f-pay-icon">PayPal</span>
+      <span class="f-pay-icon">Apple Pay</span>
+      <span class="f-pay-icon">Shop Pay</span>
+    </div>
+    <span class="f-shopify">Powered by Shopify</span>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+// ─── CART STATE ───
+var cart = [];
+var cartQty = 1;
+var selectedSize = null;
+var selectedColor = 'Brown';
+
+// ─── PAGE ROUTING ───
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  var p = document.getElementById('page-' + name);
+  if (p) p.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  // Update nav active state
+  document.querySelectorAll('.nav-main a').forEach(a => a.classList.remove('active'));
+  var na = document.getElementById('nav-' + name);
+  if (na) na.classList.add('active');
+  // Show footer except checkout
+  document.getElementById('siteFooter').style.display = name === 'checkout' ? 'none' : '';
+}
+
+// ─── SEARCH ───
+function toggleSearch() {
+  var o = document.getElementById('searchOverlay');
+  o.classList.toggle('open');
+  if (o.classList.contains('open')) document.getElementById('searchInput').focus();
+}
+function handleSearch(v) {} // Product results are static for demo
+
+// ─── CART ───
+function openCart() {
+  document.getElementById('cartDrawer').classList.add('open');
+  document.getElementById('drawerOverlay').classList.add('open');
+}
+function closeCart() {
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('drawerOverlay').classList.remove('open');
+}
+function addToCart(name, color, size, price, e) {
+  if (e) e.stopPropagation();
+  var existing = cart.find(i => i.name === name && i.color === color && i.size === size);
+  if (existing) { existing.qty++; }
+  else { cart.push({name, color, size, price, qty: 1}); }
+  renderCart();
+  showToast('Added to cart — ' + color + ', ' + size);
+  openCart();
+}
+function productAddToCart() {
+  var sz = selectedSize || 'M';
+  addToCart('Women\'s Wool Blend Splicing Jacket', selectedColor, sz, 58.99, null);
+  // Update checkout meta
+  document.getElementById('co-item-meta').textContent = selectedColor + ' / ' + sz;
+}
+function removeFromCart(idx) {
+  cart.splice(idx, 1);
+  renderCart();
+}
+function changeCartQty(idx, d) {
+  cart[idx].qty = Math.max(1, cart[idx].qty + d);
+  renderCart();
+}
+function renderCart() {
+  var total = 0, count = 0;
+  var body = document.getElementById('cartItems');
+  body.innerHTML = '';
+  cart.forEach((item, i) => {
+    total += item.price * item.qty;
+    count += item.qty;
+    body.innerHTML += `
+      <div class="cart-item">
+        <img src="https://www.lunaveros.shop/cdn/shop/files/hf_20260623_083248_335fd4c3-d9fe-4b73-802d-0058e2417856.jpg?v=1782284273&width=200" alt="">
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-meta">${item.color} / ${item.size}</div>
+          <div class="cart-item-row">
+            <div class="cart-qty">
+              <button onclick="changeCartQty(${i},-1)">−</button>
+              <span>${item.qty}</span>
+              <button onclick="changeCartQty(${i},1)">+</button>
+            </div>
+            <div class="cart-item-price">$${(item.price * item.qty).toFixed(2)}</div>
+          </div>
+          <div class="cart-item-remove" onclick="removeFromCart(${i})">Remove</div>
+        </div>
+      </div>`;
+  });
+  document.getElementById('cartEmpty').style.display = cart.length ? 'none' : 'block';
+  document.getElementById('cartFoot').style.display = cart.length ? 'block' : 'none';
+  document.getElementById('cartTotal').textContent = '$' + total.toFixed(2);
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('co-qty-badge').textContent = count;
+  document.getElementById('coTotal').textContent = '$' + total.toFixed(2);
+}
+
+// ─── TOAST ───
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ─── PRODUCT INTERACTIONS ───
+function switchGallery(thumb, src) {
+  document.getElementById('mainGalleryImg').src = src;
+  document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+  thumb.classList.add('active');
+}
+function selectColor(el, name) {
+  selectedColor = name;
+  document.querySelectorAll('.color-option').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('selectedColor').textContent = name;
+}
+function selectSize(btn, sz) {
+  selectedSize = sz;
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('selectedSize').textContent = sz;
+}
+function prodQtyChange(d) {
+  cartQty = Math.max(1, cartQty + d);
+  document.getElementById('prodQty').textContent = cartQty;
+}
+function toggleAccordion(head) {
+  var item = head.parentElement;
+  var wasOpen = item.classList.contains('open');
+  item.classList.toggle('open', !wasOpen);
+}
+function toggleWishlist(btn) {
+  btn.classList.toggle('active');
+  showToast(btn.classList.contains('active') ? 'Added to wishlist ♥' : 'Removed from wishlist');
+}
+
+// ─── CONTACT ───
+function submitContact() {
+  var s = document.getElementById('contactSuccess');
+  s.classList.add('show');
+  setTimeout(() => s.classList.remove('show'), 5000);
+}
+
+// ─── NEWSLETTER ───
+function handleNewsletter() {
+  var v = document.getElementById('nlInput').value;
+  if (!v.includes('@')) { showToast('Please enter a valid email address'); return; }
+  document.getElementById('nlNote').textContent = '✓ You\'re subscribed! Welcome to the club.';
+  document.getElementById('nlNote').style.color = '#6aaa6a';
+  document.getElementById('nlInput').value = '';
+}
+
+// ─── COUPON ───
+function applyCoupon() {
+  var v = document.getElementById('couponInput').value.toUpperCase();
+  if (v === 'SAVE10' || v === 'LUNAVERO') {
+    document.getElementById('couponMsg').style.display = 'block';
+    document.getElementById('co-discount-row').style.display = 'flex';
+    document.getElementById('coTotal').textContent = '$53.09';
+    showToast('Coupon applied — 10% off!');
+  } else {
+    showToast('Invalid coupon code');
+  }
+}
+
+// ─── BACK TO TOP ───
+window.addEventListener('scroll', function() {
+  var bt = document.getElementById('backTop');
+  bt.classList.toggle('show', window.scrollY > 400);
+});
+
+// ─── KEYBOARD ───
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.getElementById('searchOverlay').classList.remove('open');
+    document.getElementById('sizeModal').style.display = 'none';
+    closeCart();
+  }
+});
+
+// Close search on outside click
+document.getElementById('searchOverlay').addEventListener('click', function(e) {
+  if (e.target === this) toggleSearch();
+});
+</script>
+</body>
+</html>
